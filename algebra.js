@@ -3,13 +3,17 @@
 (() => {
   'use strict';
 
-  const limits = Object.freeze({ product: 24, integral: 8, coproduct: 8 });
   const engineLimits = Object.freeze({
     product: 24,
     integral: 14,
     coproduct: 16,
     cacheTerms: 32000,
     work: 2000000,
+  });
+  const limits = Object.freeze({
+    product: engineLimits.product,
+    integral: 8,
+    coproduct: engineLimits.coproduct,
   });
   const one = new Map([['', 1n]]);
   const zero = new Map();
