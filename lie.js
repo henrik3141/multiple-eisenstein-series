@@ -4,7 +4,7 @@
   'use strict';
 
   const algebra = () => globalThis.FormalAlgebra;
-  const limits = Object.freeze({ weight: 7, inputTerms: 64, inputChars: 3000, insertions: 300000 });
+  const limits = Object.freeze({ weight: 7, inputTerms: 256, inputChars: 8000, insertions: 1200000 });
   const reverseTables = new Map();
   const errors = {
     syntax: [
@@ -14,8 +14,8 @@
     denominator: ['The denominator must be positive.', '分母には正の整数を入力してください。'],
     weight: ['Use input words of weight at most 7.', '入力する各語の重さは 7 以下にしてください。'],
     size: [
-      'Use at most 64 terms and 3,000 characters per polynomial.',
-      '多項式一つにつき 64 項、3000 文字以内で入力してください。',
+      'Use at most 256 terms and 8,000 characters per polynomial.',
+      '多項式一つにつき 256 項、8000 文字以内で入力してください。',
     ],
     work: [
       'This pair exceeds the expansion limit. Use fewer terms or a lower weight.',
@@ -161,13 +161,17 @@
   }
   function evaluate(fText, hText) {
     const f = parse(fText),
-      h = parse(hText);
+      h = fText === hText ? f : parse(hText);
     const budget = { remaining: limits.insertions };
+    const denominator = f.common * h.common;
     const forward = insert(f.map, h.map, budget);
+    if (f === h) {
+      const terms = normalized(forward, denominator);
+      return { forward: terms, reverse: terms.map((term) => ({ ...term })), bracket: [] };
+    }
     const reverse = insert(h.map, f.map, budget);
     const bracket = new Map(forward);
     for (const [w, c] of reverse) add(bracket, w, -c);
-    const denominator = f.common * h.common;
     return {
       forward: normalized(forward, denominator),
       reverse: normalized(reverse, denominator),

@@ -354,6 +354,13 @@
 .inline-example .calculation {
   padding: 17px 16px;
 }
+.inline-example .workspace.coproduct-panel {
+  grid-template-columns: minmax(0, 1fr);
+}
+.coproduct-panel > .setup {
+  border-right: 0;
+  border-bottom: 1px solid var(--line);
+}
 .inline-example h3 {
   font-size: 1.5rem;
 }

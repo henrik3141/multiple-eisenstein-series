@@ -5,7 +5,6 @@
   const ui = () => window.DemoUI;
   const tex = () => window.MESTeX;
   const t = (en, ja) => ui().t(en, ja);
-  const pageSize = 8;
   let lastProduct, lastCoproduct;
 
   function setModes(model, keys) {
@@ -65,7 +64,7 @@
   }
 
   // Typeset terms separately so that the equation can wrap at its signs.
-  function expansion(lhs, terms, mode, page = 0) {
+  function expansion(lhs, terms, mode, page, pageSize) {
     const start = page * pageSize;
     let html = lhs ? tex().inline(lhs + '=') + ' ' : '';
     if (start) html += tex().inline('\\cdots') + ' ';
@@ -77,10 +76,10 @@
     return '<div class="formula">' + html + '</div>';
   }
 
-  function paged(lhs, terms, mode, model) {
+  function paged(lhs, terms, mode, model, pageSize) {
     const pages = Math.max(1, Math.ceil(terms.length / pageSize));
     model.page = Math.min(Math.max(model.page || 0, 0), pages - 1);
-    let html = expansion(lhs, terms, mode, model.page);
+    let html = expansion(lhs, terms, mode, model.page, pageSize);
     if (pages > 1) {
       html +=
         '<div class="toolbar choice-row"><button class="choice" type="button" data-result-page="prev" ' +
@@ -174,7 +173,7 @@
           model.page = 0;
         }
         const lhs = tex().word(model.u, mode) + '*' + tex().word(model.v, mode);
-        result.innerHTML = paged(lhs, lastProduct.terms, mode, model);
+        result.innerHTML = paged(lhs, lastProduct.terms, mode, model, 8);
         copyExpansion(panel, lhs, lastProduct.terms, mode);
       } catch {
         window.MESCopy.set(panel, null);
@@ -203,6 +202,7 @@
   }
 
   function coproduct(panel, state) {
+    panel.classList.add('coproduct-panel');
     const model = (state.coproduct ||= {});
     model.w ??= 'xyxy';
     setModes(model, ['inputMode', 'outputMode']);
@@ -227,7 +227,7 @@
         model.page = 0;
       }
       const lhs = '\\Delta\\bigl(' + tex().word(model.w, mode) + '\\bigr)';
-      result.innerHTML = paged(lhs, lastCoproduct.terms, mode, model);
+      result.innerHTML = paged(lhs, lastCoproduct.terms, mode, model, 32);
       copyExpansion(panel, lhs, lastCoproduct.terms, mode);
     } catch {
       window.MESCopy.set(panel, null);

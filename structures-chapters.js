@@ -236,8 +236,30 @@
       return '\\begin{aligned}\n' + rows.join(' \\\\\n') + '\n\\end{aligned}';
     };
     const full = aligned(id === 'rxy' ? 34 : 52);
+    if (element.weight >= 5) {
+      const termsHtml = terms.map((term) => window.MESTeX.inline(term)).join(' ');
+      return window.MESCopy.workedBlock(
+        '<div class="lie-equation">' + window.MESTeX.inline(element.tex + '=') + ' ' + termsHtml + '</div>',
+        full,
+      );
+    }
     return window.MESCopy.workedBlock(lieDisplay(full, aligned(27)), full);
   }
+
+  function expandableLieElement(id) {
+    const element = window.MESLieElements.find((entry) => entry.id === id);
+    const name = '$' + element.tex + '$';
+    const summary = window.DemoUI.t('Expansion of ' + name, name + ' の展開');
+    return (
+      '<details class="lie-expansion" data-lie-expansion="' + id + '"><summary>' +
+      window.MESTeX.prose(summary) + '</summary></details>'
+    );
+  }
+  document.addEventListener('toggle', ({ target }) => {
+    if (target.open && target.dataset?.lieExpansion && target.childElementCount === 1) {
+      target.insertAdjacentHTML('beforeend', lieExpansion(target.dataset.lieExpansion));
+    }
+  }, true);
 
   function lie() {
     const example = r`d_{x+y}(xy)=yxy+xyx=d_{xy}(x+y),\qquad \{x+y,xy\}=0.`;
@@ -300,11 +322,18 @@
         r`$\{xy,\xi_3\}=0$ が成り立つ。重さ $4$ の成分は一次元で、括弧積 $\{xy,R(xy)\}$ で張られる。この元における $x^2yxy^2$ の係数は $-2$ であり、<a href="#coproduct/diagram">$x^2yxy^2$ の余積</a>からも求められる。`,
         r`\{xy,\xi_3\}=0,\qquad \bigl(\{xy,R(xy)\}\mid x^2yxy^2\bigr)=-2.`,
       ),
-      '<details class="lie-expansion"><summary>' +
-        window.MESTeX.prose(window.DemoUI.t(r`Expansion of $\{xy,R(xy)\}$`, r`$\{xy,R(xy)\}$ の展開`)) +
-        '</summary>' +
-        lieExpansion('bracket4') +
-        '</details>',
+      expandableLieElement('bracket4'),
+      p(
+        r`In weights $k=5,7$ the generator $\xi_k$ from the double shuffle Lie algebra is the unique element of $\mathfrak g$ of weight $k$ with`,
+        r`重さ $k=5,7$ では、複シャッフルリー代数に由来する生成元 $\xi_k$ は、$\mathfrak g$ の重さ $k$ の元のうち次の二条件を満たす唯一の元である。`,
+      ),
+      d(r`(\xi_k\mid x^ky)=1,\qquad \{xy,\xi_k\}=0.`),
+      p(
+        r`Burmester gives the expansion in weight five in the balanced alphabet in <a href="https://ediss.sub.uni-hamburg.de/bitstream/ediss/10158/1/thesis_burmester_final.pdf#page=102">Section 4.7 of her thesis</a>. In $x,y$ the expansions of $\xi_5$ and $\xi_7$ have $61$ and $253$ terms, respectively.`,
+        r`Burmester は<a href="https://ediss.sub.uni-hamburg.de/bitstream/ediss/10158/1/thesis_burmester_final.pdf#page=102">博士論文の第4.7節</a>で、重さ $5$ の元をバランス型の文字を使って展開している。$x,y$ で展開すると、$\xi_5$ は $61$ 項、$\xi_7$ は $253$ 項からなる。`,
+      ),
+      expandableLieElement('xi5'),
+      expandableLieElement('xi7'),
       tool,
     ].join('');
   }
