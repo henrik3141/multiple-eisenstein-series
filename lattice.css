@@ -1,0 +1,77 @@
+.classical-lattice-figure {
+  margin: 1.4rem auto 1.8rem;
+  max-width: 35rem;
+}
+.classical-lattice-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.classical-lattice-figure .grid-lines {
+  stroke: #dce2d8;
+  stroke-width: 1;
+}
+.classical-lattice-figure .basis-lines {
+  stroke: #94a99b;
+  stroke-width: 1.4;
+}
+.classical-lattice-figure .positive {
+  fill: #507967;
+}
+.classical-lattice-figure .other {
+  fill: var(--paper);
+  stroke: #99a69c;
+  stroke-width: 1.15;
+}
+.classical-lattice-figure .lambda-one {
+  color: #236f58;
+}
+.classical-lattice-figure .lambda-two {
+  color: #a65f33;
+}
+.classical-lattice-figure .point-core {
+  fill: currentColor;
+}
+.classical-lattice-figure .point-ring {
+  stroke: currentColor;
+  stroke-width: 1.25;
+  fill: var(--paper);
+}
+.classical-lattice-figure .basis-label,
+.classical-lattice-figure .lambda-label {
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  font: 17px var(--serif);
+  fill: var(--muted);
+}
+.classical-lattice-figure .tau-label,
+.classical-lattice-figure .lambda-label {
+  font-style: italic;
+}
+.classical-lattice-figure .lambda-label {
+  fill: currentColor;
+  font-size: 20px;
+}
+.classical-lattice-figure figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+  color: var(--muted);
+  font: 0.85rem/1.45 var(--serif);
+}
+.classical-lattice-figure .positive-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.classical-lattice-figure .positive-key::before {
+  content: '';
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: #507967;
+}

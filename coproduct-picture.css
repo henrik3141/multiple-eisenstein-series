@@ -1,0 +1,377 @@
+.coproduct-picture {
+  --cp-selected: #265d87;
+  --cp-mist: #e8eff4;
+  --cp-rule: #d7dcd5;
+  margin: 1.5rem 0 0.35rem;
+  color: var(--ink);
+  container-type: inline-size;
+}
+.cp-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+}
+.cp-drawing svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.cp-base,
+.cp-chords,
+.cp-gaps path {
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.cp-base {
+  stroke: #bcc4bb;
+  stroke-width: 1.3;
+}
+.cp-polygon {
+  fill: var(--cp-mist);
+  fill-opacity: 0.72;
+}
+.cp-chords {
+  stroke: var(--cp-selected);
+  stroke-width: 2;
+}
+.cp-gaps path {
+  stroke: currentColor;
+  stroke-width: 2.2;
+}
+.cp-gap-guide {
+  opacity: 0.32;
+}
+.cp-gaps .cp-reveal {
+  stroke: white;
+  stroke-width: 5;
+}
+.cp-gaps [data-zero='true'] .cp-gap-ink,
+.cp-gaps [data-zero='true'] .cp-gap-guide {
+  stroke-dasharray: 4 2.5;
+}
+.cp-gaps circle {
+  fill: var(--paper);
+  stroke: currentColor;
+  stroke-width: 1.15;
+}
+.cp-gaps text {
+  fill: currentColor;
+  font: 600 10.5px var(--sans);
+  text-anchor: middle;
+}
+.cp-vertex {
+  color: #68756b;
+  outline: none;
+}
+.cp-vertex[role='button'] {
+  cursor: pointer;
+}
+.cp-vertex .cp-node {
+  fill: var(--paper);
+  stroke: currentColor;
+  stroke-width: 1.75;
+}
+.cp-letter-y .cp-node {
+  fill: currentColor;
+}
+.cp-hit {
+  fill: transparent;
+}
+.cp-ring {
+  fill: var(--paper);
+  fill-opacity: 0;
+  stroke: transparent;
+  stroke-width: 1.8;
+}
+.cp-vertex[role='button']:hover .cp-ring,
+.cp-vertex:focus-visible .cp-ring {
+  stroke: var(--cp-selected);
+  stroke-dasharray: 2.3 2;
+}
+.cp-vertex[data-retained='true'] {
+  color: var(--cp-selected);
+}
+.cp-vertex[data-retained='true'] .cp-ring {
+  fill-opacity: 1;
+  stroke: var(--cp-selected);
+}
+.cp-vertex:focus-visible .cp-hit {
+  stroke: var(--cp-selected);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+.cp-vertex text {
+  font: italic 16px var(--serif);
+  fill: currentColor;
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: 2.5;
+}
+.cp-vertex[data-retained='true'] text {
+  font-weight: 600;
+}
+.article-prose .cp-instruction {
+  margin: 0.3rem 0.5rem 0.5rem;
+  text-align: center;
+  font: 0.78rem/1.45 var(--sans);
+  color: var(--muted);
+}
+.cp-factors {
+  border-inline-start: 1px solid var(--cp-rule);
+  padding-inline-start: 1.25rem;
+  min-block-size: 14.5rem;
+  min-width: 0;
+  align-content: center;
+}
+.cp-factor-label,
+.cp-controls-label,
+.cp-contribution > span,
+.cp-coefficient-row > span:first-child {
+  color: var(--muted);
+  font: 550 0.78rem/1.5 var(--sans);
+}
+.cp-right-label {
+  margin-top: 0.65rem;
+}
+.cp-gap-list {
+  display: grid;
+  gap: 0.16rem;
+  margin: 0.25rem 0;
+  padding: 0;
+  list-style: none;
+}
+.cp-gap-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-size: 0.91rem;
+}
+.cp-key {
+  display: inline-grid;
+  align-self: center;
+  place-items: center;
+  flex: none;
+  width: 1.03rem;
+  height: 1.03rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font: 600 0.68rem/1 var(--sans);
+}
+.cp-gap-list [data-zero='true'] .cp-key {
+  border-width: 2px;
+}
+.cp-product {
+  margin: 0.35rem 0 0.05rem;
+  font-size: 0.92rem;
+  max-width: 100%;
+  overflow-x: auto;
+}
+.cp-product:empty {
+  display: none;
+}
+.cp-right {
+  color: var(--cp-selected);
+  font-size: 1rem;
+}
+.cp-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.7rem;
+  margin: 0.85rem 0;
+}
+.cp-presets {
+  display: inline-grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  max-width: 100%;
+  gap: 0.15rem;
+}
+.cp-choices {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.15rem;
+}
+.cp-presets button {
+  min-width: 1.9rem;
+  min-height: 1.9rem;
+  padding: 0.12rem 0.36rem;
+  color: var(--muted);
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  font: 0.82rem/1 var(--serif);
+  cursor: pointer;
+}
+.cp-presets button[aria-pressed='true'] {
+  color: var(--cp-selected);
+  border-color: #b8cad7;
+  background: var(--cp-mist);
+}
+.cp-presets button:hover,
+.cp-presets button:focus-visible {
+  color: var(--cp-selected);
+  background: var(--cp-mist);
+}
+.cp-presets button:focus-visible {
+  outline: 1px solid var(--cp-selected);
+  outline-offset: 1px;
+}
+.cp-presets .cp-arrow {
+  min-width: 1.55rem;
+  font: 1.4rem/0.9 var(--serif);
+}
+.coproduct-picture figcaption {
+  padding: 0.7rem 0 0.4rem;
+  border-top: 1px solid var(--cp-rule);
+}
+.cp-contribution,
+.cp-coefficient-row,
+.cp-total {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.48rem;
+}
+.cp-total {
+  margin: 0.45rem 0;
+  gap: 0.06rem 0.17rem;
+  font-size: 1.1rem;
+}
+.cp-total [data-total-term] {
+  border-radius: 3px;
+  padding: 0 0.16rem;
+  border-bottom: 2px solid transparent;
+}
+.cp-total [aria-current='true'] {
+  color: var(--cp-selected);
+  border-bottom-color: #8caabd;
+  background: var(--cp-mist);
+}
+.cp-coefficient {
+  display: grid;
+  gap: 0.18rem;
+}
+.cp-coefficient-row {
+  gap: 0.2rem 0.5rem;
+}
+.cp-sum {
+  font-size: 0.9rem;
+}
+.cp-sum > span {
+  padding: 0.03rem 0.12rem;
+}
+.cp-sum .cp-current-sign {
+  color: var(--cp-selected);
+  background: var(--cp-mist);
+  border-radius: 2px;
+}
+.cp-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cp-gaps .cp-reveal {
+    stroke-dasharray: 1;
+    animation: cp-trace-gap 0.48s ease-out var(--cp-delay) backwards;
+  }
+  .cp-gap-list .cp-key {
+    animation: cp-mark-factor 0.48s ease-out var(--cp-delay) backwards;
+  }
+  .cp-vertex .cp-ring,
+  .cp-vertex text,
+  .cp-total [data-total-term] {
+    transition:
+      fill 0.22s ease,
+      stroke 0.22s ease,
+      background-color 0.22s ease,
+      border-color 0.22s ease;
+  }
+}
+@keyframes cp-trace-gap {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes cp-mark-factor {
+  from {
+    opacity: 0.65;
+    transform: scale(0.88);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@container (max-width: 34rem) {
+  .cp-columns {
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+  }
+  .cp-drawing svg {
+    max-width: 24rem;
+    margin: 0 auto;
+  }
+  .cp-factors {
+    min-block-size: 8rem;
+    border-inline-start: 0;
+    padding: 0.35rem 0.5rem;
+  }
+  .cp-gap-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.16rem 0.85rem;
+  }
+  .cp-controls {
+    margin: 0.65rem 0;
+  }
+  .cp-total {
+    font-size: 0.98rem;
+  }
+  .cp-contribution [data-cut-contribution] {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
+@container (max-width: 27rem) {
+  .cp-controls {
+    flex-direction: column;
+  }
+  .cp-choices {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(max-content, 1fr));
+  }
+}
+@container (max-width: 22rem) {
+  .cp-presets {
+    gap: 0;
+  }
+  .cp-presets button {
+    padding-inline: 0.24rem;
+    min-width: 1.6rem;
+  }
+  .cp-presets .cp-arrow {
+    min-width: 1.2rem;
+  }
+}
+/* Keep the shallow-angle vertex labels clear of the adjacent gap numbers. */
+.cp-vertex[data-vertex='1'] text {
+  text-anchor: end;
+}
+.cp-vertex[data-vertex='6'] text {
+  text-anchor: start;
+}
